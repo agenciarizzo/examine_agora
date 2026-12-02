@@ -18,6 +18,7 @@ import {
   type CamposPreAgendamento,
 } from '@/lib/preagendamento';
 import { cor } from '@/lib/theme';
+import { guardaMensagemPrivada, limpaMensagemPrivada } from '@/lib/mensagemPrivada';
 import { degrauHref } from '@/lib/whatsapp';
 
 /** `?o=` do pré-agendamento — dimensão de origem do `generate_lead` (§3.1 do mapa). */
@@ -72,7 +73,13 @@ export function ModalPreAgendamento({
   }
 
   const mensagem = montarMensagem(campos);
-  const href = degrauHref(mensagem, ORIGEM);
+  // A URL do degrau vai pro GA4: leva só o texto padrão. A mensagem com nome/convênio/observação fica no
+  // storage (lib/mensagemPrivada.ts), gravada a cada mudança — vale pra clique, clique do meio, abrir em aba.
+  const href = degrauHref(montarMensagem(CAMPOS_VAZIOS), ORIGEM);
+  useEffect(() => {
+    guardaMensagemPrivada(mensagem);
+  }, [mensagem]);
+  useEffect(() => limpaMensagemPrivada, []);
   const preparo =
     campos.exame && campos.exame !== EXAME_OUTRO ? preparoDoExame(campos.exame) : undefined;
 
