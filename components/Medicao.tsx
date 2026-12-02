@@ -6,14 +6,14 @@ import { AvisoMedicao } from '@/components/AvisoMedicao';
 import { MetaPixel } from '@/components/MetaPixel';
 import {
   leEscolha,
-  leOrigem,
   limpaOrigem,
   origemDaUrl,
   salvaEscolha,
   salvaOrigem,
+  tipoDaOrigem,
   type EscolhaDeMedicao,
-  type Origem,
 } from '@/lib/medicao';
+import type { Atribuicao } from '@/lib/origemWhatsapp';
 import { contaLeadDoClique } from '@/lib/lead';
 import { WHATSAPP_ROUTE } from '@/lib/whatsapp';
 
@@ -55,7 +55,7 @@ function evento(nome: string, params: Record<string, string>): void {
 export function Medicao() {
   /** `undefined` = ainda não leu o storage, então nada é renderizado no SSR. */
   const [escolha, setEscolha] = useState<EscolhaDeMedicao | null | undefined>(undefined);
-  const [origem, setOrigem] = useState<Origem | null>(null);
+  const [origem, setOrigem] = useState<Atribuicao | null>(null);
 
   const medindo = escolha !== undefined && escolha !== 'recusado';
 
@@ -64,10 +64,9 @@ export function Medicao() {
     setEscolha(atual);
     if (atual === 'recusado') return;
 
-    // Clique novo manda no que já estava guardado: é a campanha mais recente.
-    const daUrl = origemDaUrl(window.location.search);
-    if (daUrl) salvaOrigem(daUrl);
-    setOrigem(daUrl ?? leOrigem());
+    // Último toque com sinal manda: sinal novo substitui o registro inteiro,
+    // chegada sem sinal não apaga o que já estava guardado (§5.8.2).
+    setOrigem(salvaOrigem(origemDaUrl(window.location.search)));
   }, []);
 
   const entendi = useCallback(() => {
@@ -98,7 +97,7 @@ export function Medicao() {
         // `lib/lead.ts`). O degrau `/whatsapp` só monta o link, põe a
         // referência do clique pago na mensagem e abre o WhatsApp; ele não
         // conta nada, para que chegar lá sem clicar nunca vire lead.
-        evento('whatsapp_click', { pagina, origem: origem?.tipo ?? 'organico' });
+        evento('whatsapp_click', { pagina, origem: tipoDaOrigem(origem) });
         contaLeadDoClique(href);
         return;
       }
