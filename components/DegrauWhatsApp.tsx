@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { atribuicaoDaMensagem } from '@/lib/codigoCurto';
 import { leEscolha, origemDaUrl, salvaOrigem } from '@/lib/medicao';
+import { leMensagemPrivada } from '@/lib/mensagemPrivada';
 import { comMarca, MARCA_SITE, marcaDeOrigem } from '@/lib/origemWhatsapp';
 import { numeroWhatsApp } from '@/lib/whatsapp';
 
@@ -26,7 +27,11 @@ function linkWhatsApp(mensagem: string): string {
  * código curto do clique do Google vem da edge (até 1,5 s); sem ele, sem marca.
  */
 async function destino(padrao: string): Promise<string> {
-  const mensagem = new URLSearchParams(window.location.search).get('m')?.slice(0, 600) || padrao;
+  // 1º o storage (mensagem com dado pessoal, que nunca vai na URL), depois o `?m=`, depois a padrão.
+  const mensagem =
+    leMensagemPrivada()?.slice(0, 600) ||
+    new URLSearchParams(window.location.search).get('m')?.slice(0, 600) ||
+    padrao;
   if (leEscolha() === 'recusado') return linkWhatsApp(comMarca(mensagem, MARCA_SITE));
   // Chegada direta no degrau (link com gclid colado, por exemplo): o efeito do layout (`Medicao`) pode rodar
   // depois deste, então o degrau guarda a chegada da própria URL antes de ler (idempotente).
