@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { comRef, leEscolha, leOrigem } from '@/lib/medicao';
+import { atribuicaoDaMensagem } from '@/lib/codigoCurto';
+import { leEscolha, origemDaUrl, salvaOrigem } from '@/lib/medicao';
+import { comMarca, MARCA_SITE, marcaDeOrigem } from '@/lib/origemWhatsapp';
 import { numeroWhatsApp } from '@/lib/whatsapp';
 
 /**
@@ -17,13 +19,20 @@ function linkWhatsApp(mensagem: string): string {
 }
 
 /**
- * O destino, lido na hora: a mensagem vem da URL do degrau, e a referência do
- * clique pago só entra para quem não recusou a medição. Quem recusou não é
- * medido nem atribuído — nem aqui. A recusa desliga tudo, e é para valer.
+ * O destino, lido na hora: a mensagem vem da URL do degrau e termina numa marca
+ * de origem na última linha (`lib/origemWhatsapp.ts`, contrato do rizzo-os em
+ * `docs/CRM_CODIGO_CURTO_MAPA.md` §5.8.2). Quem recusou a medição não é medido
+ * nem atribuído — nem aqui: zero captura, zero chamada, e sai `(via site)`. O
+ * código curto do clique do Google vem da edge (até 1,5 s); sem ele, sem marca.
  */
-function destino(padrao: string): string {
+async function destino(padrao: string): Promise<string> {
   const mensagem = new URLSearchParams(window.location.search).get('m')?.slice(0, 600) || padrao;
-  return leEscolha() !== 'recusado' ? comRef(linkWhatsApp(mensagem), leOrigem()) : linkWhatsApp(mensagem);
+  if (leEscolha() === 'recusado') return linkWhatsApp(comMarca(mensagem, MARCA_SITE));
+  // Chegada direta no degrau (link com gclid colado, por exemplo): o efeito do layout (`Medicao`) pode rodar
+  // depois deste, então o degrau guarda a chegada da própria URL antes de ler (idempotente).
+  salvaOrigem(origemDaUrl(window.location.search));
+  const atribuicao = await atribuicaoDaMensagem();
+  return linkWhatsApp(comMarca(mensagem, marcaDeOrigem(atribuicao, atribuicao?.codigo)));
 }
 
 /**
@@ -45,13 +54,19 @@ export function DegrauWhatsApp({ padrao }: { padrao: string }) {
   const botao = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const url = destino(padrao);
-    // O botão fica como reserva, se o navegador não abrir sozinho.
-    botao.current?.setAttribute('href', url);
-    // `replace` tira o degrau do histórico: quem voltar do WhatsApp cai no
-    // site, e não neste degrau de novo — que reabriria o WhatsApp num
-    // pingue-pongue.
-    window.location.replace(url);
+    let vivo = true;
+    destino(padrao).then((url) => {
+      if (!vivo) return;
+      // O botão fica como reserva, se o navegador não abrir sozinho.
+      botao.current?.setAttribute('href', url);
+      // `replace` tira o degrau do histórico: quem voltar do WhatsApp cai no
+      // site, e não neste degrau de novo — que reabriria o WhatsApp num
+      // pingue-pongue.
+      window.location.replace(url);
+    });
+    return () => {
+      vivo = false;
+    };
   }, [padrao]);
 
   return (
