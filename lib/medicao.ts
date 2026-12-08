@@ -1,4 +1,4 @@
-import { guardarAtribuicao, cliqueDoGoogle, estaFresca, type Atribuicao } from './origemWhatsapp';
+import { guardarAtribuicao, cliqueDoGoogle, estaFresca, mesmoToque, novoToque, type Atribuicao } from './origemWhatsapp';
 
 /**
  * Medição de audiência e atribuição de clique pago.
@@ -28,9 +28,10 @@ const CHAVE_ORIGEM = 'ea_origem';
 /**
  * Sinais de origem lidos da URL da landing (contrato rizzo-os →
  * `docs/CRM_CODIGO_CURTO_MAPA.md` §5.8.2): os ids de clique e os dois `utm`
- * que decidem a marca da mensagem.
+ * que decidem a marca da mensagem, mais a `utm_campaign` (v2: a campanha do
+ * anúncio vai pro banco; sozinha ela não é sinal de origem).
  */
-const SINAIS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium'] as const;
+const SINAIS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign'] as const;
 
 /**
  * O valor entra numa mensagem que a paciente vê e envia, então é tratado como
@@ -119,9 +120,10 @@ export function leOrigem(agora = Date.now()): Atribuicao | null {
 export function salvaOrigem(chegada: Record<string, string> | null, agora = Date.now()): Atribuicao | null {
   const anterior = leOrigem(agora);
   // A mesma chegada de novo (recarga, ou o degrau lendo a URL que o layout já leu) não troca o registro: o código
-  // curto que já veio da edge fica ao lado do clique.
-  if (anterior && chegada && SINAIS.every((k) => (chegada[k] ?? '') === (anterior.params[k] ?? ''))) return anterior;
-  const atual = guardarAtribuicao(anterior, chegada, agora);
+  // curto que já veio da edge fica ao lado do clique (registro sem toque, de antes do v2, passa pela guarda e ganha o toque).
+  if (anterior?.toque && chegada && SINAIS.every((k) => (chegada[k] ?? '') === (anterior.params[k] ?? ''))) return anterior;
+  // v2: todo registro nasce com toque e página (a edge dá código a toda origem).
+  const atual = guardarAtribuicao(anterior, chegada, agora, { toque: novoToque(), pagina: window.location.pathname });
   if (atual && atual !== anterior) {
     try {
       storage()?.setItem(CHAVE_ORIGEM, JSON.stringify(atual));
@@ -132,11 +134,10 @@ export function salvaOrigem(chegada: Record<string, string> | null, agora = Date
   return atual;
 }
 
-/** Guarda o código ao lado do clique, só se o guardado ainda é o MESMO clique (outra aba pode ter trocado). */
-export function salvaOrigemComCodigo(comCodigo: Atribuicao, clique: string): void {
+/** Guarda o código ao lado do clique/toque, só se o guardado ainda é o MESMO (outra aba pode ter trocado). */
+export function salvaOrigemComCodigo(comCodigo: Atribuicao): void {
   try {
-    const atual = leOrigem();
-    if (atual && cliqueDoGoogle(atual.params) === clique) {
+    if (mesmoToque(leOrigem(), comCodigo)) {
       storage()?.setItem(CHAVE_ORIGEM, JSON.stringify(comCodigo));
     }
   } catch {

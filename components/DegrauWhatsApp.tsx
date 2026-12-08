@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { atribuicaoDaMensagem } from '@/lib/codigoCurto';
 import { leEscolha, origemDaUrl, salvaOrigem } from '@/lib/medicao';
 import { leMensagemPrivada } from '@/lib/mensagemPrivada';
-import { comMarca, MARCA_SITE, marcaDeOrigem } from '@/lib/origemWhatsapp';
+import { comMarca, MARCA_SITE } from '@/lib/origemWhatsapp';
 import { numeroWhatsApp } from '@/lib/whatsapp';
 
 /**
@@ -24,7 +24,7 @@ function linkWhatsApp(mensagem: string): string {
  * de origem na última linha (`lib/origemWhatsapp.ts`, contrato do rizzo-os em
  * `docs/CRM_CODIGO_CURTO_MAPA.md` §5.8.2). Quem recusou a medição não é medido
  * nem atribuído — nem aqui: zero captura, zero chamada, e sai `(via site)`. O
- * código curto do clique do Google vem da edge (até 1,5 s); sem ele, sem marca.
+ * código curto vem da edge (até 1,5 s) em toda origem (v2); sem ele, o Google sai sem marca e as outras com `(via …)`.
  */
 async function destino(padrao: string): Promise<string> {
   // 1º o storage (mensagem com dado pessoal, que nunca vai na URL), depois o `?m=`, depois a padrão.
@@ -36,8 +36,8 @@ async function destino(padrao: string): Promise<string> {
   // Chegada direta no degrau (link com gclid colado, por exemplo): o efeito do layout (`Medicao`) pode rodar
   // depois deste, então o degrau guarda a chegada da própria URL antes de ler (idempotente).
   salvaOrigem(origemDaUrl(window.location.search));
-  const atribuicao = await atribuicaoDaMensagem();
-  return linkWhatsApp(comMarca(mensagem, marcaDeOrigem(atribuicao, atribuicao?.codigo)));
+  const { marca } = await atribuicaoDaMensagem();
+  return linkWhatsApp(comMarca(mensagem, marca ?? MARCA_SITE));
 }
 
 /**
