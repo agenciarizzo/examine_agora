@@ -28,7 +28,7 @@ const MEDIDA = { width: 1200, height: 630 } as const;
 const INSTITUCIONAL = {
   url: absolute('/og-card.jpg'),
   ...MEDIDA,
-  alt: 'Examine Agora — Imagem e Medicina: ultrassom e biópsia guiada no Recanto das Emas, Brasília-DF.',
+  alt: 'Examine Agora, Imagem e Medicina: ultrassom e biópsia guiada no Recanto das Emas, Brasília-DF.',
 } as const;
 
 /**
@@ -42,7 +42,7 @@ function cartao(p: Page) {
   return {
     url: absolute(`/og/${p.slug}.jpg`),
     ...MEDIDA,
-    alt: `${p.nome} — Examine Agora, Recanto das Emas, Brasília-DF.`,
+    alt: `${p.nome}. Examine Agora, Recanto das Emas, Brasília-DF.`,
   };
 }
 

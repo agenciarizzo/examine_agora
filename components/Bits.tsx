@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cor, serif } from '@/lib/theme';
+import { vozV1 } from '@/lib/vozV1';
 
 /** Ênfase em Instrument Serif itálico — a assinatura tipográfica da matriz. */
 export function Em({ children, color = cor.ceu }: { children: ReactNode; color?: string }) {
@@ -90,7 +91,7 @@ export function JsonLd({ data }: { data: unknown }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(vozV1(data)) }}
     />
   );
 }
