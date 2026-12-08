@@ -9,7 +9,11 @@
 
 ---
 
-## [A-01] apex × www: o host canônico NÃO foi medido
+## ✅ [A-01] apex × www — MEDIDO em 2026-12-08: o apex é o canônico
+
+- **Medição (08/12, o egresso agora alcança o domínio):** `https://examineagora.com.br/` → `200`; `https://www.` → `307` → apex; `http://www.` → `308` → `https://www.` → `307` → apex. O servidor entrega o apex, e os cinco sinais já apontam pra ele. **Nada a mudar.** O 307 do `www` virou o `[A-05]`.
+
+## (histórico) [A-01] apex × www: o host canônico NÃO foi medido
 
 - **Estado:** o site declara `examineagora.com.br` (apex) nos cinco sinais —
   canonical, `og:url`, `<loc>` do sitemap, `Sitemap:` do robots e os `@id` do
@@ -204,3 +208,27 @@
   chama nada e sai `(via site)`. A captura passou a guardar a `utm_campaign`, o toque e a página.
 - **Doc:** rizzo-os → `docs/CODIGOS_SEMANA_CLIENTE_MAPA.md` §5.b. Prova: `scripts/prova-origem.cjs` (20 casos) e
   `scripts/prova-pii-url.cjs`; a edge é sempre simulada nelas.
+
+## [A-05] O `www` redireciona com 307 (temporário), não 308
+
+- **Estado (08/12):** `https://www.examineagora.com.br/` → **307** → apex. O Search Console ainda mostrava em set/out cliques em URLs `www.` (home, PAAF, laboratoriais), que em nov somem: o Google está consolidando no apex mesmo com o 307.
+- **Por que não decidi:** é configuração de domínio na Vercel (skill §G: não alterar sem pedir).
+- **Minha recomendação:** na Vercel, projeto `ea` › Domains › `www.examineagora.com.br` › Redirect to `examineagora.com.br` com **308 Permanent**. Um clique, sem risco.
+- **Custo de não decidir:** pequeno: o Google trata 307 longo como permanente, só demora mais.
+- **Prazo sugerido:** próxima vez que alguém abrir a Vercel.
+
+## [B-01] URL antiga com lastro redireciona pra home (soft-404)
+
+- **Estado (08/12):** `/ultrassom-o-que-e-como-e-feito-e-para-que-serve/` → `301` → `/`. No Search Console: 300 impressões e 1 clique de 15/09 a 31/10, 34 impressões de 01/11 a 07/12. É o caso que o `CLAUDE.md` do site veda: redirect pra assunto diferente é soft-404, e a URL está perdendo o lastro.
+- **Por que não decidi:** recriar a matéria é texto de saúde (M-4); e o 301 pode ter sido escolha na migração (o post pode não ter vindo no WXR).
+- **Minha recomendação:** se o texto do WP existir em `migracao/`, recriar na MESMA URL como post (molde de `content/posts.json`, title ≤ 60, description ≤ 155) com o link pra `/` e pras landings; se não existir, apontar o 301 pra landing de ultrassom mais próxima do assunto (`/ultrassom-abdominal-brasilia`) em vez da home.
+- **Custo de não decidir:** a URL termina de perder as impressões que ainda tem.
+- **Prazo sugerido:** próxima manutenção.
+
+## [K-09] Travessão no texto visível: ~500 ocorrências (dívida da Voz V1)
+
+- **Estado (08/12):** title, description, og e JSON-LD estão zerados e travados pelo `scripts/seo-limites.mjs` dentro do `npm run build`. O texto **visível** ainda tem travessão: 407 no `content/ea-landings.json`, 98 no `content/posts.json` e ~300 no código das páginas e componentes (contagem bruta, inclui comentário).
+- **Por que não decidi:** é a troca de pontuação em praticamente todo texto aprovado pelo cliente: o `CLAUDE.md` do site pede antes → depois da equipe antes do merge, e numa manutenção geral isso é uma fatia própria, não um item.
+- **Minha recomendação:** fatia própria "Voz V1 no texto do site": um script que troca `—` por vírgula/ponto com revisão humana por arquivo, o antes → depois em uma tabela, e um portão no `npm run build` que conta e só deixa o número cair (congela no valor real até zerar).
+- **Custo de não decidir:** o site segue com o padrão de IA que a casa veta, só no que a pessoa lê; o robô já recebe limpo.
+- **Prazo sugerido:** próxima manutenção.
