@@ -194,3 +194,13 @@
   WhatsApp abre igual. O que se perde é contagem de conversão, e ela é
   mensurável pela própria razão `generate_lead` ÷ `whatsapp_click`.
 - **Prazo sugerido:** depois da primeira semana de dados no GA4.
+
+---
+
+## [A-04] Código curto v2 entrou: toda origem pede código (2026-12-08)
+
+- **Estado:** o degrau `/whatsapp` pede código à edge `crm-click-ref` em toda origem (Google manda o clique, as outras o
+  toque) e a mensagem sai `(ref: XXXX)`; com a edge fora, o Google sai sem marca e as outras com `(via …)`. Recusar não
+  chama nada e sai `(via site)`. A captura passou a guardar a `utm_campaign`, o toque e a página.
+- **Doc:** rizzo-os → `docs/CODIGOS_SEMANA_CLIENTE_MAPA.md` §5.b. Prova: `scripts/prova-origem.cjs` (20 casos) e
+  `scripts/prova-pii-url.cjs`; a edge é sempre simulada nelas.

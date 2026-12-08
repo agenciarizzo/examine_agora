@@ -88,7 +88,8 @@ function paginas(ctx) { return ctx.pages().map((p) => p.url()); }
     await ctx.close();
   }
 
-  // (c): direto, sem formulário → (via site)
+  // (c): direto, sem formulário → (ref: K7M4) no v2
+  // ⚖️ Era (via site); no v2 toda origem pede código (CODIGOS_SEMANA_CLIENTE_MAPA §5.b); a edge é a simulada acima.
   {
     const { ctx, log } = await contexto(browser, 'K7M4');
     const page = await ctx.newPage();
@@ -99,9 +100,9 @@ function paginas(ctx) { return ctx.pages().map((p) => p.url()); }
     if (!log.saidas.length) falhas.push('não saiu pro WhatsApp');
     else {
       const texto = new URL(log.saidas[0]).searchParams.get('text');
-      if (texto !== `${msg}\n\n(via site)`) falhas.push(`texto=${JSON.stringify(texto)}`);
+      if (texto !== `${msg}\n\n(ref: K7M4)`) falhas.push(`texto=${JSON.stringify(texto)}`);
     }
-    confere('c', 'direto sem formulário segue saindo (via site)', falhas);
+    confere('c', 'direto sem formulário sai com (ref: K7M4)', falhas);
     await ctx.close();
   }
 
