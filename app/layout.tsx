@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Medicao } from '@/components/Medicao';
 import { clinica, page, SITE_URL } from '@/lib/content';
 import './globals.css';
-import { NA26_HEAD, NA26_HTML } from '@/lib/novembro-azul-2026'; // Novembro Azul 2026: apagar em dezembro
+import { AvisoRecesso } from '@/components/AvisoRecesso';
+import { REC26_HEAD } from '@/lib/recesso-2026'; // Recesso 2026: apagar depois de 05/01/2027
 
 const inicio = page('inicio');
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: NA26_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: REC26_HEAD }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body>
-        <div dangerouslySetInnerHTML={{ __html: NA26_HTML }} />
+        <AvisoRecesso />
         {children}
         <Medicao />
       </body>
