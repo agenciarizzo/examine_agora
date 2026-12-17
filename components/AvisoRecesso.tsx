@@ -20,7 +20,8 @@ export function AvisoRecesso() {
           lineHeight: 1.4,
         }}
       >
-        <strong>Recesso de fim de ano:</strong> de 21 de dezembro a 4 de janeiro.
+        <strong style={{ whiteSpace: 'nowrap' }}>Recesso de fim de ano:</strong>{' '}
+        <span style={{ whiteSpace: 'nowrap' }}>de 21 de dezembro a 4 de janeiro.</span>
       </p>
     </div>
   );
