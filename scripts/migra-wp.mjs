@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { revisa } from './revisao-saude.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WXR = join(raiz, 'migracao', 'examineagora.WordPress.20260725.xml');
@@ -357,6 +358,7 @@ const doExport = new Set([...posts.map((p) => p.slug), ...fora.map((f) => f.slug
 const atual = JSON.parse(readFileSync(SAIDA, 'utf8'));
 const novos = (atual.posts ?? []).filter((p) => !doExport.has(p.slug));
 posts.push(...novos);
+posts.splice(0, posts.length, ...posts.map(revisa));
 
 posts.sort((a, b) => (a.data < b.data ? 1 : -1));
 

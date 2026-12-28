@@ -86,7 +86,92 @@
     "doppler"
    ],
    "tipo": "landing",
-   "grupo": "proc"
+   "grupo": "proc",
+   "blocos": [
+    {
+     "h2": "Antes do procedimento",
+     "lead": "O preparo de cada procedimento está na página dele e é confirmado no agendamento. Em todos, conte antes para a equipe:",
+     "itens": [
+      "Remédio que afina o sangue. Não pare por conta própria: a pausa é orientada caso a caso",
+      "Problema de coagulação ou sangramento fácil",
+      "Alergia a anestésico, a outro remédio ou a látex",
+      "Gravidez, suspeita de gravidez ou amamentação",
+      "Febre, gripe ou infecção nos dias anteriores",
+      "Diabetes, se for fazer infiltração com corticoide"
+     ]
+    },
+    {
+     "h2": "Quais são os riscos",
+     "lead": "São procedimentos com agulha e, como todo procedimento, têm riscos. Ver a agulha na tela ajuda a escolher o trajeto, mas não elimina o risco.",
+     "cartoes": [
+      {
+       "t": "O que é comum",
+       "d": "Dor leve, sensibilidade e mancha roxa no local por alguns dias. Depois da biópsia de próstata, também pode aparecer um pouco de sangue na urina, nas fezes ou no sêmen."
+      },
+      {
+       "t": "O que é menos comum",
+       "d": "Sangramento maior, infecção e lesão de uma estrutura vizinha, como vaso ou nervo. Na biópsia de próstata, a infecção pode ser grave, e pode haver dificuldade para urinar."
+      },
+      {
+       "t": "Resultado sem resposta",
+       "d": "Às vezes o material colhido não basta, e a coleta precisa ser repetida. Leve o resultado ao médico que pediu o procedimento: é ele quem junta essa resposta com a consulta e os outros exames."
+      }
+     ]
+    },
+    {
+     "h2": "Quando procurar atendimento",
+     "lead": "Se um destes sinais aparecer depois do procedimento, não espere a clínica abrir.",
+     "itens": [
+      "Falta de ar, inchaço no rosto ou na garganta: ligue 192 (SAMU) ou vá ao pronto-socorro",
+      "Sangramento que não para ou inchaço que cresce rápido: vá ao pronto-socorro",
+      "Depois da biópsia de próstata, febre, calafrio, muito sangue ou não conseguir urinar: vá ao pronto-socorro",
+      "Depois da infiltração, articulação quente, inchada e mais dolorida, ou febre: procure atendimento médico no mesmo dia",
+      "Dor que piora, vermelhidão, calor ou secreção no local: fale com a clínica ou com o seu médico"
+     ]
+    }
+   ],
+   "fontes": [
+    {
+     "quem": "RadiologyInfo (RSNA e ACR)",
+     "t": "Ultrasound-Guided Fine Needle Aspiration Biopsy of the Thyroid",
+     "href": "https://www.radiologyinfo.org/en/info/thyroidbiopsy"
+    },
+    {
+     "quem": "MedlinePlus",
+     "t": "Fine needle aspiration of the thyroid",
+     "href": "https://medlineplus.gov/ency/article/003899.htm"
+    },
+    {
+     "quem": "The Dudley Group NHS",
+     "t": "Ultrasound Guided Fine Needle Aspiration Biopsy",
+     "href": "https://www.dgft.nhs.uk/pil/ultrasound-guided-fine-needle-aspiration-biopsy-fna/"
+    },
+    {
+     "quem": "RadiologyInfo (RSNA e ACR)",
+     "t": "Breast Biopsy (Ultrasound-Guided)",
+     "href": "https://www.radiologyinfo.org/en/info/breastbius"
+    },
+    {
+     "quem": "MedlinePlus",
+     "t": "Prostate biopsy",
+     "href": "https://medlineplus.gov/ency/article/007665.htm"
+    },
+    {
+     "quem": "University Hospitals Sussex NHS",
+     "t": "Transrectal ultrasound of prostate and biopsies",
+     "href": "https://www.uhsussex.nhs.uk/wp-content/uploads/2022/08/Transrectal-ultrasound-of-prostate.pdf"
+    },
+    {
+     "quem": "MedlinePlus",
+     "t": "Lymph node biopsy",
+     "href": "https://medlineplus.gov/ency/article/003933.htm"
+    },
+    {
+     "quem": "Guy's and St Thomas' NHS",
+     "t": "Steroid injections for joint and tendon pain",
+     "href": "https://www.guysandstthomas.nhs.uk/health-information/steroid-injections-joint-and-tendon-pain"
+    }
+   ]
   },
   {
    "slug": "prostata",
@@ -189,7 +274,7 @@
      "Atividades leves ainda no mesmo dia; esforço físico só depois de 48h",
      "Pequena quantidade de sangue na urina, nas fezes ou no sêmen pode ocorrer por alguns dias — é esperado",
      "Complete o antibiótico até o fim, mesmo sem sintomas",
-     "Febre, dor intensa ou dificuldade para urinar: entre em contato imediatamente"
+     "Febre, calafrio, dor intensa, muito sangue ou não conseguir urinar: vá ao pronto-socorro na hora, sem esperar a clínica abrir"
     ]
    },
    "faq": [
@@ -239,7 +324,24 @@
     "linfonodo"
    ],
    "tipo": "landing",
-   "grupo": "proc"
+   "grupo": "proc",
+   "fontes": [
+    {
+     "quem": "MedlinePlus",
+     "t": "Prostate biopsy",
+     "href": "https://medlineplus.gov/ency/article/007665.htm"
+    },
+    {
+     "quem": "RadiologyInfo (RSNA e ACR)",
+     "t": "Ultrasound- and MRI-Guided Prostate Biopsy",
+     "href": "https://www.radiologyinfo.org/en/info/prostate-biopsy"
+    },
+    {
+     "quem": "University Hospitals Sussex NHS",
+     "t": "Transrectal ultrasound of prostate and biopsies",
+     "href": "https://www.uhsussex.nhs.uk/wp-content/uploads/2022/08/Transrectal-ultrasound-of-prostate.pdf"
+    }
+   ]
   },
   {
    "slug": "mama",
@@ -341,7 +443,8 @@
      "Manter o curativo conforme orientação e aplicar gelo local nas primeiras horas",
      "Hematoma leve e sensibilidade no local são esperados por alguns dias",
      "Atividades normais no dia seguinte; esforço com os braços só depois de 48h",
-     "Vermelhidão intensa, febre ou dor crescente: entre em contato"
+     "Vermelhidão intensa, febre ou dor crescente: entre em contato",
+     "Sangramento que não para ou inchaço que cresce rápido: vá ao pronto-socorro"
     ]
    },
    "faq": [
@@ -391,7 +494,19 @@
     "tireoide"
    ],
    "tipo": "landing",
-   "grupo": "proc"
+   "grupo": "proc",
+   "fontes": [
+    {
+     "quem": "RadiologyInfo (RSNA e ACR)",
+     "t": "Breast Biopsy (Ultrasound-Guided)",
+     "href": "https://www.radiologyinfo.org/en/info/breastbius"
+    },
+    {
+     "quem": "The Dudley Group NHS",
+     "t": "Ultrasound Guided Fine Needle Aspiration Biopsy",
+     "href": "https://www.dgft.nhs.uk/pil/ultrasound-guided-fine-needle-aspiration-biopsy-fna/"
+    }
+   ]
   },
   {
    "slug": "tireoide",
@@ -488,7 +603,8 @@
      "Atividades normais imediatamente após o procedimento",
      "Leve dor local nas primeiras 24h é esperada — gelo ajuda",
      "Pequeno hematoma no ponto da punção pode ocorrer",
-     "Inchaço importante ou dor crescente: entre em contato"
+     "Dor crescente: entre em contato",
+     "Pescoço inchando ou falta de ar: vá ao pronto-socorro na hora, sem esperar a clínica abrir"
     ]
    },
    "faq": [
@@ -538,7 +654,24 @@
     "mama"
    ],
    "tipo": "landing",
-   "grupo": "proc"
+   "grupo": "proc",
+   "fontes": [
+    {
+     "quem": "MedlinePlus",
+     "t": "Fine needle aspiration of the thyroid",
+     "href": "https://medlineplus.gov/ency/article/003899.htm"
+    },
+    {
+     "quem": "RadiologyInfo (RSNA e ACR)",
+     "t": "Ultrasound-Guided Fine Needle Aspiration Biopsy of the Thyroid",
+     "href": "https://www.radiologyinfo.org/en/info/thyroidbiopsy"
+    },
+    {
+     "quem": "The Dudley Group NHS",
+     "t": "Ultrasound Guided Fine Needle Aspiration Biopsy",
+     "href": "https://www.dgft.nhs.uk/pil/ultrasound-guided-fine-needle-aspiration-biopsy-fna/"
+    }
+   ]
   },
   {
    "slug": "linfonodo",
@@ -564,7 +697,7 @@
     "emph": "guiada por ultrassom",
     "h1b": "",
     "pano": "campo",
-    "sub": "Numa região cheia de vasos e nervos, o guia por ultrassom é o que garante o trajeto seguro da agulha."
+    "sub": "Numa região cheia de vasos e nervos, o ultrassom ajuda a escolher o trajeto da agulha e a acompanhá-la em tempo real."
    },
    "indicada": {
     "h2": "Quando a biópsia de linfonodo é indicada",
@@ -639,7 +772,8 @@
      "Atividades normais no mesmo dia",
      "Desconforto leve na axila por 24 a 48h é esperado",
      "Evitar esforço intenso com o braço no primeiro dia",
-     "Inchaço importante, febre ou dor crescente: entre em contato"
+     "Febre ou dor crescente: entre em contato",
+     "Sangramento que não para ou inchaço que cresce rápido: vá ao pronto-socorro"
     ]
    },
    "faq": [
@@ -680,7 +814,7 @@
      },
      {
       "m": "Vou perder movimento do braço",
-      "v": "A punção não afeta músculos nem nervos — o ultrassom mostra e evita cada um deles."
+      "v": "Não é o esperado. O ultrassom ajuda a desviar dos nervos. Lesão de nervo é um risco pequeno, e a dormência costuma passar em alguns meses."
      }
     ]
    },
@@ -689,7 +823,19 @@
     "tireoide"
    ],
    "tipo": "landing",
-   "grupo": "proc"
+   "grupo": "proc",
+   "fontes": [
+    {
+     "quem": "MedlinePlus",
+     "t": "Lymph node biopsy",
+     "href": "https://medlineplus.gov/ency/article/003933.htm"
+    },
+    {
+     "quem": "The Dudley Group NHS",
+     "t": "Ultrasound Guided Fine Needle Aspiration Biopsy",
+     "href": "https://www.dgft.nhs.uk/pil/ultrasound-guided-fine-needle-aspiration-biopsy-fna/"
+    }
+   ]
   },
   {
    "slug": "infiltracao",
@@ -796,6 +942,17 @@
       "As informações clínicas relevantes",
       "A necessidade de análise laboratorial do líquido aspirado"
      ]
+    },
+    {
+     "h2": "Riscos e sinais de alerta",
+     "lead": "A infiltração é feita com agulha e tem riscos. Conte antes se você está com alguma infecção, está grávida ou amamentando, tem diabetes ou já teve alergia a anestésico ou a corticoide.",
+     "itens": [
+      "A dor no local pode aumentar nos primeiros dias",
+      "O corticoide pode aumentar o açúcar no sangue. Quem tem diabetes combina o controle com o seu médico",
+      "Menos comuns: infecção, alergia, rompimento de tendão, lesão de nervo e mudança na cor da pele no ponto da aplicação",
+      "Articulação quente, inchada e mais dolorida, ou febre: procure atendimento médico no mesmo dia",
+      "Falta de ar, inchaço no rosto ou na garganta: ligue 192 (SAMU) ou vá ao pronto-socorro"
+     ]
     }
    ],
    "preparo": {
@@ -892,7 +1049,19 @@
    "tipo": "landing",
    "grupo": "proc",
    "fechamentoSub": "Mediante indicação médica · envie o pedido e os exames pelo WhatsApp.",
-   "preAgendamento": false
+   "preAgendamento": false,
+   "fontes": [
+    {
+     "quem": "Guy's and St Thomas' NHS",
+     "t": "Steroid injections for joint and tendon pain",
+     "href": "https://www.guysandstthomas.nhs.uk/health-information/steroid-injections-joint-and-tendon-pain"
+    },
+    {
+     "quem": "North Tees and Hartlepool NHS",
+     "t": "Integrated Musculoskeletal Service Steroid Injections",
+     "href": "https://www.nth.nhs.uk/resources/integrated-musculoskeletal-service-steroid-injections/"
+    }
+   ]
   },
   {
    "slug": "musculo",
@@ -1167,6 +1336,10 @@
     {
      "q": "Convênio cobre?",
      "a": "Atendemos convênio e particular. Confirme seu plano no agendamento pelo WhatsApp."
+    },
+    {
+     "q": "Minha perna inchou e dói de repente. Posso esperar o agendamento?",
+     "a": "Não espere. Dor e inchaço em uma perna só podem ser trombose e precisam de avaliação médica no mesmo dia. Com falta de ar ou dor no peito, vá ao pronto-socorro ou ligue 192 (SAMU)."
     }
    ],
    "mitos": {
@@ -1190,7 +1363,19 @@
     "musculo"
    ],
    "tipo": "landing",
-   "grupo": "exame"
+   "grupo": "exame",
+   "fontes": [
+    {
+     "quem": "HU Brasil, governo federal",
+     "t": "Saiba quando procurar atendimento em caso de suspeita de trombose",
+     "href": "https://www.gov.br/hubrasil/pt-br/comunicacao/noticias/saiba-quando-procurar-atendimento-em-caso-de-suspeita-de-trombose"
+    },
+    {
+     "quem": "NHS",
+     "t": "DVT (deep vein thrombosis)",
+     "href": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"
+    }
+   ]
   },
   {
    "tipo": "landing",

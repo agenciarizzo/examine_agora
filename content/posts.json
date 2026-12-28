@@ -297,7 +297,7 @@
    "slug": "cancer-de-prostata-ultrassom-diagnostico",
    "titulo": "Câncer de próstata: qual a importância do ultrassom no diagnóstico da doença?",
    "data": "2023-11-22",
-   "atualizado": "2023-11-22",
+   "atualizado": "2026-12-28",
    "tema": "homem",
    "min": 2,
    "lead": "Quando o assunto é saúde masculina, a atenção ao câncer de próstata é fundamental. Por isso, compreender a importância do diagnóstico precoce é o primeiro passo para enfrentar essa doença…",
@@ -321,7 +321,7 @@
     },
     {
      "t": "p",
-     "html": "Nesse sentido, o ultrassom é uma ferramenta essencial, capaz de fornecer informações detalhadas e possibilitar a detecção precoce da doença."
+     "html": "Nesse sentido, o ultrassom ajuda a avaliar a próstata, junto com o PSA e o toque retal, e pode mostrar a necessidade de biópsia. Sozinho, ele não confirma o câncer: a confirmação vem da biópsia."
     },
     {
      "t": "p",
@@ -341,7 +341,7 @@
     },
     {
      "t": "p",
-     "html": "Vale ressaltar que muitos casos da doença não apresentam sintomas em estágios iniciais, tornando a busca proativa por exames preventivos, como o ultrassom, uma medida essencial para a saúde masculina."
+     "html": "Vale ressaltar que muitos casos da doença não apresentam sintomas em estágios iniciais, tornando a conversa com o médico sobre os exames uma medida essencial para a saúde masculina."
     },
     {
      "t": "p",
@@ -362,6 +362,17 @@
     {
      "t": "p",
      "html": "(RT: Flávio H. A. Chaves – Radiologia e Diagnóstico por Imagem | CRM-DF: 19506; RQE: 11288)⠀"
+    },
+    {
+     "t": "p",
+     "html": "<strong>Fontes e referências:</strong>"
+    },
+    {
+     "t": "ul",
+     "itens": [
+      "INCA. <a href=\"https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-profissionais-de-saude\" target=\"_blank\" rel=\"noopener\">Câncer de próstata, versão para profissionais de saúde</a>",
+      "Ministério da Saúde. <a href=\"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/cancer-de-prostata\" target=\"_blank\" rel=\"noopener\">Câncer de próstata</a>"
+     ]
     }
    ]
   },
@@ -457,7 +468,7 @@
    "slug": "quando-realizar-ultrassom-transvaginal",
    "titulo": "A importância do ultrassom transvaginal para a saúde da mulher",
    "data": "2023-05-04",
-   "atualizado": "2023-05-04",
+   "atualizado": "2026-12-28",
    "tema": "mulher",
    "min": 3,
    "lead": "Fazer exames preventivos é a melhor maneira de cuidar da sua saúde e diagnosticar precocemente possíveis problemas.",
@@ -473,7 +484,7 @@
     },
     {
      "t": "p",
-     "html": "O ultrassom transvaginal é um exame de rotina, normalmente solicitado pelos ginecologistas para avaliar a estrutura pélvica e o estado dos órgãos reprodutores femininos. Com o exame, é possível diagnosticar problemas na região pélvica, determinar uma gravidez ectópica, acompanhar uma gestação e, até mesmo, diagnosticar o câncer."
+     "html": "O ultrassom transvaginal é um exame de rotina, normalmente solicitado pelos ginecologistas para avaliar a estrutura pélvica e o estado dos órgãos reprodutores femininos. Com o exame, é possível diagnosticar problemas na região pélvica, determinar uma gravidez ectópica e acompanhar uma gestação."
     },
     {
      "t": "p",
@@ -843,7 +854,7 @@
    "slug": "quando-realizar-ultrassonografia-do-aparelho-reprodutor-masculino",
    "titulo": "Quando o exame de ultrassonografia para o aparelho reprodutor masculino é indicado?",
    "data": "2022-05-27",
-   "atualizado": "2022-05-27",
+   "atualizado": "2026-12-28",
    "tema": "homem",
    "min": 2,
    "lead": "O exame de ultrassonografia é indicado para análises e diagnósticos que evitam complicações, descartam suspeitas ou as confirmam, permitindo que médico realize a indicação do tratamento…",
@@ -871,7 +882,7 @@
     },
     {
      "t": "p",
-     "html": "Além disso, o exame de ultrassonografia da próstata, órgão que faz parte do aparelho reprodutor masculino, é indicado para avaliar e calcular o tamanho da próstata, verificando a ecoestrutura e seus contornos para identificar possíveis alterações. Esse tipo de ultrassonografia permite também a identificação do câncer em seu estágio inicial."
+     "html": "Além disso, o exame de ultrassonografia da próstata, órgão que faz parte do aparelho reprodutor masculino, é indicado para avaliar e calcular o tamanho da próstata, verificando a ecoestrutura e seus contornos para identificar possíveis alterações. O exame pode mostrar alterações que pedem investigação, mas não confirma câncer: a confirmação vem da biópsia."
     },
     {
      "t": "h3",
@@ -928,6 +939,16 @@
     {
      "t": "p",
      "html": "(RT: Flávio H. A. Chaves - Radiologia e Diagnóstico por Imagem | CRM-DF: 19506; RQE: 11288)⠀"
+    },
+    {
+     "t": "p",
+     "html": "<strong>Fontes e referências:</strong>"
+    },
+    {
+     "t": "ul",
+     "itens": [
+      "INCA. <a href=\"https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/prostata/versao-para-profissionais-de-saude\" target=\"_blank\" rel=\"noopener\">Câncer de próstata, versão para profissionais de saúde</a>"
+     ]
     }
    ]
   },
@@ -1112,7 +1133,7 @@
    "slug": "ultrassonografia-ajudar-rastreio-pre-eclampsia",
    "titulo": "Ultrassonografia pode ajudar no rastreio da pré-eclâmpsia",
    "data": "2021-01-26",
-   "atualizado": "2021-01-26",
+   "atualizado": "2026-12-28",
    "tema": "morfologico",
    "min": 2,
    "lead": "Aproximadamente 76 mil mulheres e 500 mil bebês morrem no mundo, todos os anos, por causa da pré-eclâmpsia. A ultrassonografia pode ajudar no rastreio da pré-eclâmpsia — um dos problemas…",
@@ -1128,7 +1149,7 @@
     },
     {
      "t": "p",
-     "html": "A pré-eclâmpsia é causada pela hipertensão arterial, geralmente após a 20ª semana de gravidez. Ela atinge de 5 a 15% das mulheres grávidas e está associada a sintomas como cefaleia, perda ou turvação da visão e dores abdominais."
+     "html": "A pré-eclâmpsia é uma condição da gestação em que a pressão arterial sobe, geralmente após a 20ª semana, e aparecem outros sinais, como proteína na urina. A causa ainda não é conhecida. Ela atinge de 5 a 15% das mulheres grávidas e está associada a sintomas como cefaleia, perda ou turvação da visão e dores abdominais."
     },
     {
      "t": "h2",
@@ -1168,11 +1189,11 @@
     },
     {
      "t": "h2",
-     "html": "Ultrassonografia no diagnóstico da pré-eclâmpsia"
+     "html": "O papel da ultrassonografia na pré-eclâmpsia"
     },
     {
      "t": "p",
-     "html": "<a href=\"https://www.instagram.com/p/CJ_VklEnzSv/\" target=\"_blank\" rel=\"noopener\">Simples, rápida, indolor e praticamente sem contraindicações, a ultrassonografia é o exame mais utilizado no diagnóstico da pré-eclâmpsia.</a> A modalidade com Doppler, por exemplo, é capaz de avaliar a qualidade da circulação sanguínea nas artérias uterinas."
+     "html": "A suspeita vem da medida da pressão e do exame de urina, no pré-natal. A ultrassonografia não substitui essas medidas: ela acompanha o crescimento do bebê. A modalidade com Doppler, por exemplo, é capaz de avaliar a qualidade da circulação sanguínea nas artérias uterinas."
     },
     {
      "t": "h2",
@@ -1180,7 +1201,7 @@
     },
     {
      "t": "p",
-     "html": "Felizmente, a maioria dos fatores de risco para a pré-eclâmpsia são modificáveis. Por isso, eliminá-los é um grande avanço para evitar o surgimento do quadro. Além disso:"
+     "html": "Nem todo fator de risco pode ser mudado: a primeira gestação e o histórico familiar, por exemplo, não dependem da gestante. Por isso o pré-natal em dia é tão importante. O que ajuda:"
     },
     {
      "t": "ul",
@@ -1193,11 +1214,45 @@
     },
     {
      "t": "h2",
+     "html": "Quando procurar atendimento na hora"
+    },
+    {
+     "t": "p",
+     "html": "Na gravidez ou nas semanas depois do parto, procure imediatamente a maternidade, a UBS ou um serviço de urgência se aparecer:"
+    },
+    {
+     "t": "ul",
+     "itens": [
+      "Dor de cabeça forte ou diferente do habitual;",
+      "Visão embaçada, pontos luminosos ou escurecimento da visão;",
+      "Inchaço intenso e repentino no rosto, nas mãos ou nas pernas;",
+      "Dor forte na parte de cima da barriga, logo abaixo das costelas;",
+      "Pressão mais alta que 14 por 9."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Se não der para ir, ligue 192 (SAMU)."
+    },
+    {
+     "t": "h2",
      "html": "Sobre a Examine Agora"
     },
     {
      "t": "p",
      "html": "<a href=\"/\">A Examine Agora oferece serviços de excelência em diversos tipos de ultrassonografia no Recanto das Emas, incluindo morfológica e Doppler.</a> A clínica conta com equipamentos de alta tecnologia que permitem disponibilizar o resultado do exame on-line, para o paciente acessar quando e onde quiser. Também oferece uma estrutura agradável e atendimento humanizado para entregar, além de um diagnóstico preciso, a experiência do bem-estar."
+    },
+    {
+     "t": "p",
+     "html": "<strong>Fontes e referências:</strong>"
+    },
+    {
+     "t": "ul",
+     "itens": [
+      "Ministério da Saúde. <a href=\"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf\" target=\"_blank\" rel=\"noopener\">Caderneta Brasileira da Gestante</a>",
+      "NHS. <a href=\"https://www.nhs.uk/conditions/pre-eclampsia/\" target=\"_blank\" rel=\"noopener\">Pre-eclampsia</a> (em inglês)",
+      "NHS. <a href=\"https://www.nhs.uk/conditions/pre-eclampsia/diagnosis/\" target=\"_blank\" rel=\"noopener\">Pre-eclampsia, diagnosis</a> (em inglês)"
+     ]
     }
    ]
   }
