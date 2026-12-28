@@ -20,7 +20,14 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: SITE_URL,
   },
-  icons: { icon: '/ea_symbol_dark.png', apple: '/ea_symbol_dark.png' },
+  /* Quadrado e múltiplo de 48, que é o que o Google pede para mostrar o ícone na busca. */
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icone-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export const viewport: Viewport = {

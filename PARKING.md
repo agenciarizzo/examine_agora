@@ -9,6 +9,27 @@
 
 ---
 
+## 🔴 [P-01] O preparo da biópsia de mama em `/preparos` é o do Doppler de aorta e renais (aberto em 2026-12-28)
+
+- **Estado, lido no código e no export do WordPress (`migracao/`, página `/preparos/`):**
+  - hoje `/preparos` (e o guia de dúvidas) manda quem vai fazer **biópsia de mama** tomar 2 comprimidos de Dulcolax® às 16h da véspera, ficar de 8 a 10h em jejum e tomar 100 gotas de dimeticona;
+  - a página da própria biópsia de mama diz "Não é necessário jejum";
+  - no site antigo, esse texto está na seção **"Doppler de aorta e artéria renais"**, a vizinha de cima de "Core biopsy da mama". Na biópsia de mama, o antigo pedia outra coisa: suspender anticoagulante de 7 a 10 dias antes e evitar creme e antitranspirante.
+  - Tudo indica que, no pacote de julho, o preparo trocou de exame. E o Doppler de aorta e renais ficou com o preparo do abdome (jejum de 6h).
+- **Por que não decidi:** preparo é regra da clínica, e o antigo do Doppler também se contradiz (fala em 8 a 10h e em "no mínimo, 12 horas").
+- **Outras duas contradições de preparo:**
+  - abdome: `/ultrassom-abdominal-brasilia` e `/preparos` dizem jejum de 6h e 30 gotas; a matéria `/ultrassom-abdominal-no-diagnostico-de-doencas`, a página com mais exibições no Google, diz 8h e 60 gotas;
+  - próstata: a matéria `/quando-realizar-ultrassonografia-do-aparelho-reprodutor-masculino` diz que o exame não exige preparo específico; `/preparos` pede bexiga cheia e, na via transretal, laxante na véspera.
+- **Minha recomendação:** o Dr. Flávio diz o preparo certo dos quatro (biópsia de mama, Doppler de aorta e renais, abdome, próstata), e a correção entra no mesmo dia.
+- **Custo de não decidir:** paciente de biópsia de mama toma laxante e faz jejum sem precisar, e o de Doppler de aorta chega sem o preparo.
+- **Prazo sugerido:** antes da volta do recesso (05/01/2027).
+
+## [P-02] Uma matéria cita convênio que não está na lista (aberto em 2026-12-28)
+
+- **Estado:** `/ultrassom-morfologico-guia-completo-bebe` lista UNIMED entre os aceitos; `/convenios` tem 44 nomes e UNIMED não é um deles.
+- **Por que não decidi:** convênio é dado da clínica.
+- **Minha recomendação:** a clínica confirma. Se não atende, a lista da matéria vira link para `/convenios`.
+
 ## ✅ [A-01] apex × www — MEDIDO em 2026-12-08: o apex é o canônico
 
 - **Medição (08/12, o egresso agora alcança o domínio):** `https://examineagora.com.br/` → `200`; `https://www.` → `307` → apex; `http://www.` → `308` → `https://www.` → `307` → apex. O servidor entrega o apex, e os cinco sinais já apontam pra ele. **Nada a mudar.** O 307 do `www` virou o `[A-05]`.

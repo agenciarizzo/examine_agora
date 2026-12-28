@@ -4,12 +4,12 @@ import { absolute } from '@/lib/content';
 export default function robots(): MetadataRoute.Robots {
   return {
     /*
-     * `/whatsapp` é o degrau que abre a conversa, não conteúdo do site: fora
-     * do índice. A página também declara `noindex` no próprio <head> — os dois
-     * sinais juntos são de propósito, porque robots.txt impede o rastreio mas
-     * não impede a indexação de uma URL descoberta por link.
+     * Sem `Disallow` do `/whatsapp`: ele fica fora do índice pelo `noindex` (no
+     * <head> da página e no cabeçalho `X-Robots-Tag`, em `next.config.ts`). Com
+     * o rastreio bloqueado, o Google não abre a página, não lê o `noindex` e
+     * ainda pode listar o endereço sem descrição (skill `seo-manutencao` §A).
      */
-    rules: { userAgent: '*', allow: '/', disallow: '/whatsapp' },
+    rules: { userAgent: '*', allow: '/' },
     sitemap: absolute('/sitemap.xml'),
   };
 }

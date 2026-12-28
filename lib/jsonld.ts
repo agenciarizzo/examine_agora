@@ -3,7 +3,7 @@
  * (spec do `nota` do ea-landings.json).
  */
 import { absolute, clinica, href, page, type Page, SITE_URL } from './content';
-import { type Post, postPath } from './posts';
+import { dataBrasilia, type Post, postPath } from './posts';
 import { REDES } from './redes';
 
 type Json = Record<string, unknown>;
@@ -187,10 +187,11 @@ export function grafoPost(post: Post): Json {
         url,
         mainEntityOfPage: url,
         headline: post.titulo,
+        image: absolute('/og-card.jpg'),
         description: post.seo.description,
         inLanguage: 'pt-BR',
-        datePublished: post.data,
-        dateModified: post.atualizado,
+        datePublished: dataBrasilia(post.data),
+        dateModified: dataBrasilia(post.atualizado),
         wordCount: post.blocos.reduce(
           (n, b) =>
             n +
