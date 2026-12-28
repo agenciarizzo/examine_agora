@@ -93,11 +93,10 @@ export function revisa(post) {
     cru = cru.replace(de, () => para);
   }
   const blocos = JSON.parse(cru);
-  if (r.blocos) {
-    const i = blocos.findIndex((b) => b.html === r.antesDe);
-    if (i < 0) throw new Error(`revisao-saude: "${r.antesDe}" não achado em "${post.slug}"`);
-    blocos.splice(i, 0, ...r.blocos);
-  }
-  if (r.fontes) blocos.push({ t: 'p', html: '<strong>Fontes e referências:</strong>' }, { t: 'ul', itens: r.fontes });
+  // Os blocos novos e as fontes entram antes de `antesDe`; sem ele, as fontes fecham a matéria.
+  const fontes = r.fontes ? [{ t: 'p', html: '<strong>Fontes e referências:</strong>' }, { t: 'ul', itens: r.fontes }] : [];
+  const i = r.antesDe ? blocos.findIndex((b) => b.html === r.antesDe) : blocos.length;
+  if (i < 0) throw new Error(`revisao-saude: "${r.antesDe}" não achado em "${post.slug}"`);
+  blocos.splice(i, 0, ...(r.blocos ?? []), ...fontes);
   return { ...post, atualizado: r.data, blocos };
 }

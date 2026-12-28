@@ -1235,14 +1235,6 @@
      "html": "Se não der para ir, ligue 192 (SAMU)."
     },
     {
-     "t": "h2",
-     "html": "Sobre a Examine Agora"
-    },
-    {
-     "t": "p",
-     "html": "<a href=\"/\">A Examine Agora oferece serviços de excelência em diversos tipos de ultrassonografia no Recanto das Emas, incluindo morfológica e Doppler.</a> A clínica conta com equipamentos de alta tecnologia que permitem disponibilizar o resultado do exame on-line, para o paciente acessar quando e onde quiser. Também oferece uma estrutura agradável e atendimento humanizado para entregar, além de um diagnóstico preciso, a experiência do bem-estar."
-    },
-    {
      "t": "p",
      "html": "<strong>Fontes e referências:</strong>"
     },
@@ -1253,6 +1245,14 @@
       "NHS. <a href=\"https://www.nhs.uk/conditions/pre-eclampsia/\" target=\"_blank\" rel=\"noopener\">Pre-eclampsia</a> (em inglês)",
       "NHS. <a href=\"https://www.nhs.uk/conditions/pre-eclampsia/diagnosis/\" target=\"_blank\" rel=\"noopener\">Pre-eclampsia, diagnosis</a> (em inglês)"
      ]
+    },
+    {
+     "t": "h2",
+     "html": "Sobre a Examine Agora"
+    },
+    {
+     "t": "p",
+     "html": "<a href=\"/\">A Examine Agora oferece serviços de excelência em diversos tipos de ultrassonografia no Recanto das Emas, incluindo morfológica e Doppler.</a> A clínica conta com equipamentos de alta tecnologia que permitem disponibilizar o resultado do exame on-line, para o paciente acessar quando e onde quiser. Também oferece uma estrutura agradável e atendimento humanizado para entregar, além de um diagnóstico preciso, a experiência do bem-estar."
     }
    ]
   }
