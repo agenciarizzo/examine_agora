@@ -247,7 +247,7 @@ for (const de of antigas) {
   if (html && !/name="robots"[^>]*noindex/.test(html)) anota('/whatsapp', 'sem noindex');
   if (html.includes('wa.me')) anota('/whatsapp', 'wa.me no HTML do degrau (tem de nascer no JS)');
   const robots = await (await fetch(base + '/robots.txt')).text();
-  if (!/Disallow:\s*\/whatsapp/.test(robots)) anota('/robots.txt', 'sem Disallow do /whatsapp');
+  if (/Disallow:\s*\/whatsapp/.test(robots)) anota('/robots.txt', 'Disallow do /whatsapp esconde o noindex do Google');
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   if (sitemap.includes('/whatsapp')) anota('/sitemap.xml', 'degrau /whatsapp dentro do sitemap');
 }

@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
+      { source: '/whatsapp', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      /*
+       * Imagem de `public/` tem nome fixo: um dia de cache, nunca `immutable`,
+       * senão a foto trocada não chega a quem já visitou. O que tem hash no
+       * nome (`/_next/static`) o Next já guarda por um ano sozinho.
+       */
+      {
+        source: '/:arquivo(.+\\.(?:png|jpg|webp|ico))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
+      },
     ];
   },
 };

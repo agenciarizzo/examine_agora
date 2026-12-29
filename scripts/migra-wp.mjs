@@ -56,6 +56,46 @@ const TEMA = {
   'tudo-no-seu-tempo': 'sobre',
 };
 
+/**
+ * O que a clínica dizia de si no WordPress e deixou de valer. Moram aqui porque
+ * o json é gerado: correção feita só lá morreria na próxima migração. Trecho
+ * que não for achado derruba a geração.
+ */
+const DESATUALIZADO = [
+  // nome da clínica escrito errado
+  ['importancia-do-exame-de-ultrassonografia-vascular-com-doppler-colorido', 'na Exame Agora,', 'na Examine Agora,'],
+  ['quando-realizar-ultrassom-transvaginal', 'na Exame Agora,', 'na Examine Agora,'],
+  ['o-que-e-o-ultrassom-morfologico', 'na Exame Agora,', 'na Examine Agora,'],
+  ['ultrassom-das-articulacoes', 'na Exame Agora,', 'na Examine Agora,'],
+  // tempo de casa que envelhece sozinho: a clínica é de 2012
+  ['ultrassom-de-tireoide-diagnostico', 'Com 8 anos de experiência,', 'Desde 2012,'],
+  ['ultrassom-abdominal-no-diagnostico-de-doencas', 'Com 8 anos de experiência,', 'Desde 2012,'],
+  ['cancer-de-prostata-ultrassom-diagnostico', 'Com uma década de experiência,', 'Com atuação desde 2012,'],
+  ['quando-realizar-ultrassonografia-do-aparelho-reprodutor-masculino', 'Com uma década de experiência,', 'Com atuação desde 2012,'],
+  // resultado pela internet foi descontinuado: o laudo sai na clínica
+  [
+    'ultrassonografia-ajudar-rastreio-pre-eclampsia',
+    ' que permitem disponibilizar o resultado do exame on-line, para o paciente acessar quando e onde quiser.',
+    ', e o laudo é entregue na própria clínica.',
+  ],
+  // "doenças vasculares" levava à página de articulações
+  [
+    'importancia-do-exame-de-ultrassonografia-vascular-com-doppler-colorido',
+    '<a href="/ultrassom-das-articulacoes">doenças vasculares</a>',
+    '<a href="/doppler-vascular-brasilia">doenças vasculares</a>',
+  ],
+];
+
+function atualiza(slug, blocos) {
+  let cru = JSON.stringify(blocos);
+  for (const [, de, para] of DESATUALIZADO.filter(([s]) => s === slug)) {
+    const [a, b] = [de, para].map((t) => JSON.stringify(t).slice(1, -1));
+    if (!cru.includes(a)) throw new Error(`DESATUALIZADO: trecho não achado em "${slug}": ${de}`);
+    cru = cru.replace(a, b);
+  }
+  return JSON.parse(cru);
+}
+
 // --- XML mínimo: os itens do WXR ------------------------------------------
 const xml = readFileSync(WXR, 'utf8');
 
@@ -324,7 +364,7 @@ for (const item of itens) {
   const tema = TEMA[slug];
   if (!tema) throw new Error(`post sem tema mapeado: ${slug}`);
 
-  const bs = blocos(campo(item, 'content:encoded'));
+  const bs = atualiza(slug, blocos(campo(item, 'content:encoded')));
   if (!bs.length) throw new Error(`post sem conteúdo após a limpeza: ${slug}`);
 
   const corrido = bs.map(texto).join(' ').replace(/\s+/g, ' ').trim();

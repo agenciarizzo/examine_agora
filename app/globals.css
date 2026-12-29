@@ -95,6 +95,23 @@ details[open] > summary .ea-faq-sinal::after {
   z-index: 60;
 }
 
+/* Celular estreito: com três botões iguais, "Pré-agendamento" saía cortado
+   ("Pré-agend...") e "WhatsApp" encostava na borda. Aqui cada botão tem a
+   largura do próprio texto. `!important` porque o ajuste vence o inline. */
+@media (max-width: 480px) {
+  .ea-barra-fixa {
+    gap: 6px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  .ea-barra-fixa > * {
+    flex: 1 1 auto !important;
+    gap: 6px !important;
+    padding: 11px 8px !important;
+    font-size: 13px !important;
+  }
+}
+
 /* Reserva o espaço da barra no fim de toda página, pra rodapé não ficar
    escondido atrás dela. */
 .ea-com-barra-fixa {

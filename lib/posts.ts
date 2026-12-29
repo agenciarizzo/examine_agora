@@ -81,6 +81,11 @@ export function dataLonga(iso: string): string {
   return LONGA.format(new Date(`${iso}T12:00:00Z`));
 }
 
+/** Data do post com hora e fuso de Brasília, como o schema de artigo pede. Meio-dia não troca de dia. */
+export function dataBrasilia(iso: string): string {
+  return `${iso}T12:00:00-03:00`;
+}
+
 export function ano(iso: string): string {
   return iso.slice(0, 4);
 }

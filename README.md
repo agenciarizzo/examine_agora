@@ -226,12 +226,11 @@ Antes do go-live, três coisas dependem do cliente:
 - **Posts reproduzidos (10)** — decidir entre relicenciar, reescrever com texto
   próprio ou deixar como está (301 para a landing).
 
-Três passagens dos posts migrados que valem a atenção do RT e do cliente, porque
+Duas passagens dos posts migrados que valem a atenção do RT e do cliente, porque
 são afirmação da casa e envelheceram:
 
 | Onde | O quê |
 | --- | --- |
-| `/ultrassom-de-tireoide-diagnostico` | "Com 8 anos de experiência" — escrito em 2022; a clínica é de 2012 |
 | `/quando-realizar-ultrassom-transvaginal` | "é possível […] até mesmo, diagnosticar o câncer" — o ultrassom levanta suspeita, quem fecha diagnóstico é a histopatologia |
 | `/tudo-no-seu-tempo` | mensagem de Natal de 2021, com menção à pandemia; é conteúdo datado, dá para arquivar sem perda |
 
@@ -252,7 +251,7 @@ Ela faz quatro passagens: as 22 páginas (guardrails, WhatsApp, RT, canonical,
 limites de `<title>`/`description`, 1 `<h1>`, `alt` em toda imagem, JSON-LD com
 `MedicalClinic`, `Physician` e `BreadcrumbList`), os 11 posts (o mesmo, mais o
 `BlogPosting` e o link para a landing do tema), o degrau `/whatsapp`
-(`noindex`, fora do sitemap, bloqueado no robots) e as 53 URLs antigas do WP,
+(`noindex` no HTML e no cabeçalho `X-Robots-Tag`, fora do sitemap, sem `Disallow`) e as 53 URLs antigas do WP,
 onde a regra é uma só — nenhuma pode terminar em 404.
 
 O `npm run build` roda `scripts/antirobo.mjs` no fim e **reprova** se `wa.me`
@@ -296,7 +295,7 @@ sites da EL e da ECOA.
 | Peça | Papel |
 | --- | --- |
 | `lib/whatsapp.ts` | O número em partes, a rota, o telefone visível derivado das partes |
-| `app/whatsapp/page.tsx` | O degrau: `noindex`, fora do sitemap, `Disallow` no robots |
+| `app/whatsapp/page.tsx` | O degrau: `noindex` (HTML e `X-Robots-Tag`), fora do sitemap. Sem `Disallow`, que impediria o Google de ler o `noindex` |
 | `components/DegrauWhatsApp.tsx` | **O único lugar onde `wa.me` existe.** Monta o link, põe a referência do clique pago e abre o WhatsApp sozinho. **Não conta nada** |
 | `lib/lead.ts` | A conversão (`generate_lead`): sai no **clique** do botão de WhatsApp do site, pelo ouvinte do `components/Medicao.tsx`, 1 vez a cada 30 min |
 | `scripts/antirobo.mjs` | A prova, dentro do `npm run build` (inclusive: o degrau não conta lead, e o `generate_lead` mora no clique) |

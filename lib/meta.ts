@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { absolute, clinica, page, type Page } from './content';
-import { type Post, postPath } from './posts';
+import { dataBrasilia, type Post, postPath } from './posts';
 
 /**
  * O cartão que WhatsApp, Facebook e LinkedIn mostram no compartilhamento.
@@ -88,8 +88,8 @@ export function metaPost(post: Post): Metadata {
       description: post.seo.description,
       siteName: clinica.nome,
       locale: 'pt_BR',
-      publishedTime: post.data,
-      modifiedTime: post.atualizado,
+      publishedTime: dataBrasilia(post.data),
+      modifiedTime: dataBrasilia(post.atualizado),
       images: [INSTITUCIONAL],
     },
     twitter: {

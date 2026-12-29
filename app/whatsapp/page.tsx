@@ -10,7 +10,8 @@ import { cor, GRAIN, serif } from '@/lib/theme';
  *
  * Ela não é conteúdo do site — é o degrau que abre o WhatsApp. Indexá-la só
  * exporia o caminho e ainda poria uma página sem conteúdo no índice.
- * `app/robots.ts` também a bloqueia; os dois sinais juntos são de propósito.
+ * O `noindex` vai aqui e no cabeçalho `X-Robots-Tag` (`next.config.ts`). O
+ * `robots.txt` não a bloqueia, senão o Google não chegaria a ler o `noindex`.
  *
  * O degrau abre o WhatsApp sozinho e não conta nada: o lead conta no clique
  * do botão do site que trouxe a pessoa até aqui (`lib/lead.ts`, régua de
