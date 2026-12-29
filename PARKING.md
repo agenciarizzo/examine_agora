@@ -16,6 +16,7 @@
   - a página da própria biópsia de mama diz "Não é necessário jejum";
   - no site antigo, esse texto está na seção **"Doppler de aorta e artéria renais"**, a vizinha de cima de "Core biopsy da mama". Na biópsia de mama, o antigo pedia outra coisa: suspender anticoagulante de 7 a 10 dias antes e evitar creme e antitranspirante.
   - Tudo indica que, no pacote de julho, o preparo trocou de exame. E o Doppler de aorta e renais ficou com o preparo do abdome (jejum de 6h).
+- **29/12, a pedido do Raphael, sem consultar o Dr. Flávio (recesso):** a frase da biópsia de mama em `/preparos` passou a dizer o que a página do exame já diz (sem jejum, sem creme ou óleo nas mamas no dia). Saíram Dulcolax, jejum e dimeticona só da biópsia de mama. **Falta:** o preparo do Doppler de aorta e renais, do abdome e da próstata, e o ok do médico.
 - **Por que não decidi:** preparo é regra da clínica, e o antigo do Doppler também se contradiz (fala em 8 a 10h e em "no mínimo, 12 horas").
 - **Outras duas contradições de preparo:**
   - abdome: `/ultrassom-abdominal-brasilia` e `/preparos` dizem jejum de 6h e 30 gotas; a matéria `/ultrassom-abdominal-no-diagnostico-de-doencas`, a página com mais exibições no Google, diz 8h e 60 gotas;
