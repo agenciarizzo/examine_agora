@@ -37,7 +37,7 @@ export type Hero = {
 
 /**
  * Seção genérica de conteúdo (cartões e/ou lista), para landing que precisa
- * de mais blocos do que os do design — hoje só a de infiltração guiada.
+ * de mais blocos do que os do design: a de infiltração guiada e o hub.
  */
 export type Bloco = {
   h2: string;
@@ -47,6 +47,9 @@ export type Bloco = {
 };
 
 export type Lista = { h2: string; itens: string[] };
+
+/** Documento que sustenta o texto: quem publicou, o título dele e o link do documento. */
+export type Fonte = { quem: string; t: string; href: string };
 
 export type Page = {
   slug: string;
@@ -72,6 +75,8 @@ export type Page = {
   mitos?: { destaque: Mito; pares: Mito[] };
   rel?: string[];
   gridSlugs?: string[];
+  /** Bloco "Fontes e referências", antes do fechamento. */
+  fontes?: Fonte[];
   /** Sobrescreve a linha de pagamento do fechamento da landing. */
   fechamentoSub?: string;
   /** `false` tira o pré-agendamento da página (fluxo por envio de pedido). */

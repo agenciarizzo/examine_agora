@@ -5,7 +5,7 @@
   "description": "Site Examine Agora — Imagem e Medicina (Recanto das Emas, Brasília-DF)",
   "scripts": {
     "dev": "next dev",
-    "build": "node --test lib/origemWhatsapp.test.mjs && next build && node scripts/antirobo.mjs && node scripts/seo-limites.mjs --autoteste && node scripts/seo-limites.mjs",
+    "build": "node --test lib/origemWhatsapp.test.mjs && next build && node scripts/antirobo.mjs && node scripts/seo-limites.mjs --autoteste && node scripts/seo-limites.mjs && node scripts/saude-textos.mjs --autoteste && node scripts/saude-textos.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

@@ -66,6 +66,13 @@ briefing do RT de 05/10/2026) usa campos opcionais que as outras não têm:
 `preAgendamento: false` — o fluxo dela é **enviar pedido e exames pelo
 WhatsApp**, não agendar exame. Sem o campo, cada página segue igual.
 
+`blocos` também vale no hub (antes do procedimento, riscos, quando procurar
+atendimento), e `fontes` põe "Fontes e referências" antes do fechamento de
+qualquer landing. As correções de saúde das matérias do WordPress moram em
+`scripts/revisao-saude.mjs`. O `scripts/saude-textos.mjs`, dentro do
+`npm run build`, reprova procedimento sem sinal de alerta, promessa de segurança
+absoluta e fonte sem o link do documento.
+
 Rotas fora dessa lista dão 404 (`dynamicParams = false`), com uma página de erro
 na linha visual do site.
 

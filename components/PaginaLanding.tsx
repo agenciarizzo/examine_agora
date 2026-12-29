@@ -13,7 +13,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { TopBar } from '@/components/TopBar';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { cartao } from '@/lib/concierge';
-import { type Bloco, clinica, href, type Page, page, waHref } from '@/lib/content';
+import { type Bloco, clinica, type Fonte, href, type Page, page, waHref } from '@/lib/content';
 import { graph } from '@/lib/jsonld';
 import { cor, WRAP } from '@/lib/theme';
 
@@ -486,6 +486,9 @@ export function PaginaLanding({ p }: { p: Page }) {
           </section>
         )}
 
+        {isHub &&
+          (p.blocos ?? []).map((b, i) => <SecaoBloco key={b.h2} b={b} fundo={i % 2 ? '#FFFFFF' : cor.gelo} />)}
+
         {!isHub && p.depois && (
           <section style={{ background: cor.gelo, color: cor.navy }}>
             <div style={{ maxWidth: WRAP, margin: '0 auto', padding: '80px 24px' }}>
@@ -733,6 +736,8 @@ export function PaginaLanding({ p }: { p: Page }) {
           </section>
         )}
 
+        {!!p.fontes?.length && <SecaoFontes fontes={p.fontes} />}
+
         <Fechamento
           waHref={wa}
           sub={p.fechamentoSub ?? `${clinica.pagamento} · atendemos com pedido médico e encaminhamentos.`}
@@ -794,6 +799,29 @@ const pilulaVazada = {
 function porExtenso(n: number): string {
   const nomes = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
   return nomes[n] ?? String(n);
+}
+
+/** "Fontes e referências": o documento que sustenta o texto de saúde da página. */
+function SecaoFontes({ fontes }: { fontes: Fonte[] }) {
+  return (
+    <section style={{ background: cor.gelo, color: cor.navy }}>
+      <div style={{ maxWidth: WRAP, margin: '0 auto', padding: '56px 24px' }}>
+        <h2 style={{ margin: '0 0 18px', fontWeight: 500, letterSpacing: '-0.02em', fontSize: 'clamp(22px,2.6vw,28px)' }}>
+          Fontes e referências
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 8, fontSize: 15, lineHeight: 1.55, color: 'rgba(10,42,82,.8)' }}>
+          {fontes.map((f) => (
+            <li key={f.href}>
+              {f.quem}.{' '}
+              <a href={f.href} target="_blank" rel="noopener">
+                {f.t}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
 
 /** Seção genérica (`p.blocos`): título, lead opcional, cartões e/ou lista com barra. */
